@@ -3,6 +3,7 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { PassportModule } from '@nestjs/passport';
 import { JwtModule } from '@nestjs/jwt';
 import { ConfigModule, ConfigService } from '@nestjs/config';
+import type { SignOptions } from 'jsonwebtoken';
 
 import { AuthService } from './auth.service';
 import { AuthController } from './auth.controller';
@@ -20,7 +21,8 @@ import { RolesModule } from '../roles/roles.module';
       useFactory: (config: ConfigService) => ({
         secret: config.get<string>('JWT_SECRET'),
         signOptions: {
-          expiresIn: config.get<string>('JWT_EXPIRES_IN') ?? '120s',
+          expiresIn: (config.get<string>('JWT_EXPIRES_IN') ??
+            '120s') as SignOptions['expiresIn'],
         },
       }),
     }),
