@@ -12,6 +12,9 @@ import { RolesModule } from './roles/roles.module';
 
 import { JwtAuthGuard } from './auth/jwt-auth.guard/jwt-auth.guard';
 import { RolesGuard } from './auth/roles.guard/roles.guard';
+import { AppointmentsService } from './appointments/appointments.service';
+import { AppointmentsController } from './appointments/appointments.controller';
+import { AppointmentsModule } from './appointments/appointments.module';
 
 @Module({
   imports: [
@@ -32,10 +35,13 @@ import { RolesGuard } from './auth/roles.guard/roles.guard';
     AuthModule,
     UserModule,
     RolesModule,
+    AppointmentsModule,
   ],
   providers: [
     { provide: APP_GUARD, useClass: JwtAuthGuard },
     { provide: APP_GUARD, useClass: RolesGuard },
+    AppointmentsService,
   ],
+  controllers: [AppointmentsController],
 })
 export class AppModule {}

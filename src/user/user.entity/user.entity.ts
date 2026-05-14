@@ -1,5 +1,6 @@
-import { Entity, PrimaryGeneratedColumn, Column, CreateDateColumn, ManyToMany, JoinTable, } from 'typeorm';
+import { Entity, PrimaryGeneratedColumn, Column, CreateDateColumn, ManyToMany, JoinTable, OneToMany, } from 'typeorm';
 import { Role } from '../../roles/role.entity/role.entity';
+import { AppointmentsEntity } from 'src/appointments/appointments.entity/appointments.entity';
 
 @Entity('users')
 export class UserEntity {
@@ -31,6 +32,9 @@ export class UserEntity {
       inverseJoinColumn: { name: 'role_id', referencedColumnName: 'id' },
     })
     roles: Role[];
+
+    @OneToMany(() => AppointmentsEntity, appointment => appointment.users)
+    appointments: AppointmentsEntity[];
 
 }
 
